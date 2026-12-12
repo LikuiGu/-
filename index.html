@@ -322,7 +322,8 @@
       'opt-02': {k:'PROJECT / 07 · OPTIMIZATION', t:'多设备场景 · 帧率优化', d:'展示 Draw Call、贴图、LOD 和遮挡剔除优化前后的变化。', a:'Profiler', b:'帧率提升', c:'Unity Profiler', e:'LOD · 合图 · 验证'}
     };
     const modal = document.querySelector('#modal');
-    document.querySelectorAll('.project').forEach(card => card.addEventListener('click', () => { const p=projectInfo[card.dataset.project]; ['modalKicker','modalTitle','modalDesc','m1','m2','m3','m4'].forEach((id,i)=>document.getElementById(id).textContent=[p.k,p.t,p.d,p.a,p.b,p.c,p.e][i]); modal.classList.add('open'); }));
+    function bindProjectCards(){document.querySelectorAll('.project').forEach(card => card.addEventListener('click', () => { const p=projectInfo[card.dataset.project]; if(!p)return; ['modalKicker','modalTitle','modalDesc','m1','m2','m3','m4'].forEach((id,i)=>document.getElementById(id).textContent=[p.k,p.t,p.d,p.a,p.b,p.c,p.e][i]); modal.classList.add('open'); renderModalMedia(card.dataset.project); }));}
+    bindProjectCards();
     document.querySelector('.close').addEventListener('click',()=>modal.classList.remove('open'));
     modal.addEventListener('click',e=>{ if(e.target===modal) modal.classList.remove('open'); });
     document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
@@ -356,8 +357,8 @@
     function addFiles(fileList){const files=[...fileList].filter(f=>f.type.startsWith('image/')||f.type.startsWith('video/')); if(!files.length)return; Promise.all(files.map(file=>{if(file.size>150*1024*1024){alert(file.name+' 超过 150MB，未添加');return null;} const id=window.crypto&&crypto.randomUUID?crypto.randomUUID():'asset-'+Date.now()+'-'+Math.random().toString(36).slice(2); return addAsset({id,name:file.name,type:file.type,size:file.size,project:assetProject.value,blob:file,createdAt:Date.now()});})).then(()=>{assetInput.value=''; renderAssets();});}
     studioOpen.addEventListener('click',()=>{studio.classList.add('open'); renderAssets();}); studioClose.addEventListener('click',()=>studio.classList.remove('open')); studio.addEventListener('click',e=>{if(e.target===studio)studio.classList.remove('open');});
     assetInput.addEventListener('change',e=>addFiles(e.target.files)); dropzone.addEventListener('dragover',e=>{e.preventDefault(); dropzone.classList.add('dragover');}); dropzone.addEventListener('dragleave',()=>dropzone.classList.remove('dragover')); dropzone.addEventListener('drop',e=>{e.preventDefault(); dropzone.classList.remove('dragover'); addFiles(e.dataTransfer.files);});
-    document.querySelectorAll('.project').forEach(card=>card.addEventListener('click',()=>renderModalMedia(card.dataset.project)));
-    renderAssets(); applyFixedCardMedia();
+    async function hydrateProjects(){try{const response=await fetch('projects.json?rev='+Date.now()); if(!response.ok)return; const list=await response.json(); const container=document.querySelector('.projects'); container.innerHTML=list.map((p,i)=>`<article class="project" data-type="${p.type}" data-project="${p.slug}"><div class="project-visual ${p.visual||'visual-cad'}"><span class="visual-tag">${p.tag||String(i+1).padStart(2,'0')}</span></div><div class="project-body"><div class="project-meta">${p.kicker||p.type.toUpperCase()}</div><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.description)}</p><div class="project-foot"><span>查看项目详情 ↗</span><span>${escapeHtml(p.tools||'Unity')}</span></div></div></article>`).join(''); list.forEach(p=>{projectInfo[p.slug]={k:p.kicker||p.type.toUpperCase(),t:p.title,d:p.detail||p.description,a:(p.metrics&&p.metrics[0])||'项目交付',b:(p.metrics&&p.metrics[1])||'实时可用',c:p.tools||'Unity',e:(p.metrics&&p.metrics[2])||'个人贡献'}; fixedAssets[p.slug]=[p.cover,p.process,p.video].filter(Boolean);}); bindProjectCards(); applyFixedCardMedia();}catch(e){console.warn('projects.json not loaded',e);}}
+    renderAssets(); applyFixedCardMedia(); hydrateProjects();
   </script>
 </body>
 </html>
