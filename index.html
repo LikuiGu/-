@@ -4,6 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="数字孪生与工业可视化 3D 美术作品集，展示设备建模、Unity 场景表现与性能优化。" />
+  <meta name="theme-color" content="#071019" />
+  <meta property="og:title" content="LIN｜数字孪生 3D 美术作品集" />
+  <meta property="og:description" content="设备建模、Unity 场景、数字孪生与性能优化作品展示。" />
+  <meta property="og:type" content="website" />
   <title>Lin / 数字孪生 3D 美术</title>
   <style>
     :root {
@@ -308,8 +312,8 @@
   </main>
   <footer><div class="wrap footer-inner"><span>© 2026 LIN / 数字孪生 3D 美术</span><span>实时可视化作品集</span></div></footer>
 
-  <div class="modal" id="modal"><div class="modal-card"><button class="close" aria-label="关闭">×</button><div class="section-kicker" id="modalKicker">PROJECT / 01</div><h3 id="modalTitle">项目标题</h3><p id="modalDesc">项目说明</p><div class="modal-media" id="modalMedia"><span>在“编辑素材”中上传项目图片或视频，详情页会在这里展示。</span></div><div class="modal-grid"><div class="metric"><b id="m1">—</b><small>交付内容</small></div><div class="metric"><b id="m2">—</b><small>实时表现</small></div><div class="metric"><b id="m3">—</b><small>工具链</small></div><div class="metric"><b id="m4">—</b><small>个人贡献</small></div></div></div></div>
-  <div class="modal" id="assetStudio"><div class="studio-card"><button class="close" id="studioClose" aria-label="关闭编辑模式">×</button><div class="section-kicker">LOCAL EDIT MODE</div><h3>素材工作台</h3><p class="studio-note">上传图片和视频后，素材会保存在当前浏览器本机。这个版本没有账号权限控制，发布线上版前建议关闭编辑入口或接入受保护存储。</p><div class="studio-toolbar"><label class="studio-select">归属项目<select id="assetProject"><option value="model">设备建模</option><option value="unity">Unity 场景</option><option value="plant">数字孪生</option><option value="opt">性能优化</option></select></label><label class="upload-btn">选择文件<input id="assetInput" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple></label></div><div class="dropzone" id="dropzone"><span class="drop-icon">＋</span><strong>拖入图片或视频</strong><small>支持 JPG、PNG、WebP、MP4、WebM，单个文件不超过 150MB</small></div><div class="asset-list" id="assetList"><div class="empty-assets">还没有素材。上传后会显示在这里。</div></div></div></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close" aria-label="关闭">×</button><div class="section-kicker" id="modalKicker">PROJECT / 01</div><h3 id="modalTitle">项目标题</h3><p id="modalDesc">项目说明</p><div class="modal-media" id="modalMedia"><span>在“编辑素材”中上传项目图片或视频，详情页会在这里展示。</span></div><div class="modal-grid"><div class="metric"><b id="m1">—</b><small>交付内容</small></div><div class="metric"><b id="m2">—</b><small>实时表现</small></div><div class="metric"><b id="m3">—</b><small>工具链</small></div><div class="metric"><b id="m4">—</b><small>个人贡献</small></div></div></div></div>
+  <div class="modal" id="assetStudio" role="dialog" aria-modal="true" aria-labelledby="studioTitle"><div class="studio-card"><button class="close" id="studioClose" aria-label="关闭编辑模式">×</button><div class="section-kicker">LOCAL EDIT MODE</div><h3 id="studioTitle">素材工作台</h3><p class="studio-note">上传图片和视频后，素材会保存在当前浏览器本机。这个版本没有账号权限控制，发布线上版前建议关闭编辑入口或接入受保护存储。</p><div class="studio-toolbar"><label class="studio-select">归属项目<select id="assetProject"><option value="model">设备建模</option><option value="unity">Unity 场景</option><option value="plant">数字孪生</option><option value="opt">性能优化</option></select></label><label class="upload-btn">选择文件<input id="assetInput" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple></label></div><div class="dropzone" id="dropzone"><span class="drop-icon">＋</span><strong>拖入图片或视频</strong><small>支持 JPG、PNG、WebP、MP4、WebM，单个文件不超过 150MB</small></div><div class="asset-list" id="assetList"><div class="empty-assets">还没有素材。上传后会显示在这里。</div></div></div></div>
   <script>
     document.body.classList.add('js');
     const projectInfo = {
